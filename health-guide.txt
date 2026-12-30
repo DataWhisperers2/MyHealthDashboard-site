@@ -1,0 +1,244 @@
+MY HEALTH DASHBOARD - GUIDE TO THE EXPORT
+=========================================
+
+This folder is a full export of your dashboard:
+
+  health.json        all of your data
+  health-guide.txt   this guide
+
+health.json is an exact copy of the data file at the moment you exported it.
+It is a separate copy: later changes in an app do not reach it, and changes
+to it do not reach the app you exported from.
+
+PRIVACY: health.json is not encrypted. It holds readings, lab results,
+medicines and the names and addresses of your doctors. Keep it somewhere private, and
+delete copies you no longer need.
+
+
+1. HOW TO USE THE EXPORT IN EACH VERSION OF THE APP
+---------------------------------------------------
+If the export is a .zip file, unpack it first: double-click it on a Mac or
+PC, or tap it in the Files app on an iPhone or iPad.
+
+Web app (React)
+  1. Put this folder somewhere permanent, outside the app's own folder.
+  2. Start the app. On the "Where is your data folder?" screen choose this
+     folder. If a folder is already in use, click Change at the bottom of
+     the page first.
+  The app then reads this health.json and saves changes to it.
+
+iPhone and iPad app
+  1. Put health.json where the Files app can see it, such as iCloud Drive.
+  2. In the app, tap the gear on Today, then Data source. On the first run
+     that screen opens by itself.
+  3. "Open from ..." uses the file where it is and saves changes to it.
+     "Copy a file to this device" (or "Replace it with another file") makes
+     a separate copy inside the app.
+
+iPhone and iPad simulators on a Mac
+  In the iOS project folder:
+     scripts/sim.sh "iPhone 18 Pro" --data "/path/to/this folder"
+
+Original version (Python, server.py)
+  1. Stop the app and make a copy of its data/health.json.
+  2. Replace data/health.json with this one, then start the app again.
+
+The file must be called health.json for the web and original versions.
+
+
+2. RULES FOR THE WHOLE FILE
+---------------------------
+- It is plain text in JSON format (UTF-8). Any text editor can open it.
+- Dates are text in the form "YYYY-MM-DD", such as "2026-01-31".
+- Numbers are written without quotes: 120, not "120".
+- Leave a field out when you have no value for it. Do not write 0.
+- Fields the apps do not know are kept when an app saves.
+- Before editing by hand, make a copy. A missing comma or bracket stops the
+  file from opening. Reload the app afterwards.
+
+The file has these parts. All must be there, even when empty (see section 9):
+
+  schemaVersion     version of this format, always 1
+  exportedAt        optional date from an earlier export; the apps ignore it
+  log               readings by day                      (section 3)
+  medications       medicines                            (section 4)
+  careTeam          doctors and other care providers     (section 5)
+  labs              lab results                          (section 6)
+  watch             Apple Watch figures                  (section 7)
+  bodyComposition   body composition scans               (section 8)
+
+
+3. log - READINGS BY DAY
+------------------------
+A list with one row per day, oldest first. This is the only part that can be
+edited inside the apps; edit the others in the file.
+
+  date        required
+  weightKg    weight in KILOGRAMS, also when the app shows pounds
+              (pounds x 0.45359237 = kilograms)
+  sys, dia    blood pressure in mmHg: systolic (upper), diastolic (lower)
+  hr          resting heart rate, beats per minute
+  steps       steps that day
+  sleep       hours slept, as a decimal: 7.5 is 7 h 30 min
+  note        where the reading came from, or any remark
+  entered     which of "hr", "steps" and "sleep" were typed in by hand on a
+              day that has a note, such as ["hr"]
+  updatedAt   when an app last changed the row
+
+Special rows: when note starts with "Apple Health monthly", the row holds
+averages for a whole month. It appears in the longer Trends graphs, but does
+not count as a daily value, except for fields listed in entered.
+The hr of another row with a note, such as a clinic visit, does not count as
+a daily resting heart rate either, unless "hr" is in entered.
+
+
+4. medications - MEDICINES
+--------------------------
+  asOf        date the list was last checked
+  source      where the list came from
+  footnote    remark shown with the list
+  items       the medicines, each with:
+    name      required
+    status    required: "daily" = taken every day
+                        "prn"   = taken only when needed
+                        "not"   = on the list but not being taken
+    brand     brand name
+    dose      dose and how often, as text
+    for       what it is for
+    note      remark
+
+
+5. careTeam - DOCTORS AND OTHER PROVIDERS
+-----------------------------------------
+  asOf, source   as for medications
+  groups         group names, in the order they are shown
+  people         the providers, each with:
+    name         required
+    group        required; must match one of the names in groups
+    role         such as "Primary care"
+    where        name of the clinic or place. A street address here also gets a
+                 map link when it looks like one, but "address" is safer
+    address      postal address, from any country:
+      lines      the address as you would write it on an envelope there, one
+                 text per line, without the country
+      country    two-letter ISO country code, such as "GB", "JP" or "BR"
+      lat, lon   optional map position in degrees, such as 51.5 and -0.12.
+                 South and west are negative. When both are given, the map
+                 opens at this exact point
+                 The address can also be a single text instead of these parts.
+    phone        phone number, as text. Start with + and the country code,
+                 such as "+44 20 7946 0958", so it also works from abroad
+    handles      what this person looks after
+    next         next visit: a date, a date with a time
+                 ("2026-05-19T14:30"), or text such as "call to book"
+    last         last visit, in the same forms
+Tapping an address on the Care team tab asks whether to open Apple Maps,
+Google Maps or MapQuest. The original Python version does not show "address".
+
+
+6. labs - LAB RESULTS
+---------------------
+  title, source, sourceUrl   where the results came from
+  through     date of the newest results included
+  rows        one row per result:
+    date      required; the date of the test
+    test      required; the name of the test, spelled the same every time so
+              that results join into one graph
+    panel     group of tests it belongs to. The same test name in two panels
+              counts as two tests (glucose in blood and in urine)
+    result    required; the result as printed, as text: "5.4", "<0.2",
+              "Negative"
+    value     the result as a number, for graphs. Leave out, or use null,
+              when it is not a number
+    lt        true when the result was printed as "less than" (<)
+    unit      such as "mg/dL"
+    lo, hi    lower and upper end of the lab's normal range, or null
+    normal    the normal range as printed
+    flag      "High", "Low" or "Abnormal"; "" when in range
+    note      remark
+  keyTests    tests shown first, under "Labs to watch":
+    test      required; the same as test in rows
+    name      required; the name to show
+    panel     needed only when several panels have a test with this name
+    goal      marked when the latest value is AT OR ABOVE this number
+    refs      extra lines in the graph, such as {"v": 100, "label": "100"}
+
+
+7. watch - APPLE WATCH
+----------------------
+  asOf        date of the newest figures
+  daily       one row per day: date, steps, sleep (hours), hr (resting
+              heart rate). A value in log for the same day is used instead
+  monthly     one row per month, monthly averages:
+    date      a day in that month
+    vo2       cardio fitness (VO2 max), mL/kg/min
+    hrv       heart rate variability, milliseconds
+    deep      deep sleep, hours per night
+    awake     time awake during the night, hours
+  hypertensionNotifications
+              possible high blood pressure notifications from the watch:
+              start and end, the first and last date of each
+
+
+8. bodyComposition - BODY COMPOSITION SCANS
+-------------------------------------------
+  note        remark shown with the scans
+  scans       one row per scan. A value can be null when it was not measured:
+    date                required
+    device              the machine used
+    weightLb            weight in POUNDS (log uses kilograms; the apps
+                        show the unit you chose)
+    bodyFatPct          body fat, percent
+    bodyFatMassLb       body fat, pounds
+    skeletalMuscleLb    skeletal muscle, pounds
+    bmi                 body mass index
+    visceralFatLevel    visceral fat level
+    ecwTbw              extracellular water / total body water, such as 0.38
+    bmrKcal             basal metabolic rate, kcal per day
+
+
+9. A SMALL COMPLETE EXAMPLE (made-up values)
+--------------------------------------------
+Everything between the two lines is a valid health.json.
+
+----- BEGIN EXAMPLE -----
+{
+  "schemaVersion": 1,
+  "log": [
+    { "date": "2026-01-01", "steps": 6000, "hr": 62, "note": "Apple Health monthly average" },
+    { "date": "2026-01-15", "weightKg": 70.5, "sys": 118, "dia": 76, "hr": 61, "sleep": 7.5 }
+  ],
+  "medications": {
+    "asOf": "2026-01-15",
+    "source": "Example",
+    "items": [
+      { "name": "Example medicine", "status": "daily", "dose": "10 mg once a day", "for": "Example" }
+    ]
+  },
+  "careTeam": {
+    "groups": ["Primary care"],
+    "people": [
+      { "name": "Dr. Example", "group": "Primary care", "role": "Family doctor",
+        "where": "Example Clinic", "address": { "lines": ["12 Example Street", "London", "SW1A 1AA"], "country": "GB" },
+        "phone": "+44 20 7946 0958", "next": "2026-05-19T14:30" }
+    ]
+  },
+  "labs": {
+    "rows": [
+      { "date": "2026-01-10", "panel": "Metabolic", "test": "Glucose", "result": "105", "value": 105, "unit": "mg/dL", "lo": 70, "hi": 99, "normal": "70-99", "flag": "High" }
+    ],
+    "keyTests": [
+      { "test": "Glucose", "name": "Blood sugar", "goal": 100 }
+    ]
+  },
+  "watch": {
+    "asOf": "2026-01-15",
+    "daily": [ { "date": "2026-01-14", "steps": 8200, "sleep": 7.1, "hr": 60 } ],
+    "monthly": [ { "date": "2026-01-01", "vo2": 38.2, "hrv": 42, "deep": 0.9, "awake": 0.4 } ],
+    "hypertensionNotifications": []
+  },
+  "bodyComposition": {
+    "scans": [ { "date": "2026-01-12", "weightLb": 155.4, "bodyFatPct": 22.1, "bmi": 23.4 } ]
+  }
+}
+----- END EXAMPLE -----
