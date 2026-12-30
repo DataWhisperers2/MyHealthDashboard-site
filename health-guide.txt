@@ -133,7 +133,7 @@ a daily resting heart rate either, unless "hr" is in entered.
                  ("2026-05-19T14:30"), or text such as "call to book"
     last         last visit, in the same forms
 Tapping an address on the Care team tab asks whether to open Apple Maps,
-Google Maps or MapQuest. The original Python version does not show "address".
+Google Maps or MapQuest.
 
 
 6. labs - LAB RESULTS
