@@ -26,8 +26,8 @@ It is a separate copy: later changes in an app do not reach it, and changes
 to it do not reach the app you exported from.
 
 PRIVACY: health.json is not encrypted. It holds readings, lab results,
-medicines and the names and addresses of your doctors. Keep it somewhere private, and
-delete copies you no longer need.
+medicines and the names and addresses of your doctors. Keep it somewhere
+private, and delete copies you no longer need.
 
 
 1. HOW TO USE THE EXPORT IN EACH VERSION OF THE APP
@@ -54,8 +54,9 @@ Mac app
   1. Put health.json somewhere permanent, such as iCloud Drive.
   2. In the app, choose File &gt; Data Source... On the first run that screen
      opens by itself.
-  3. Choose the file. It is used where it is and changes are saved to it.
-     You can also keep a separate copy in the app.
+  3. &quot;Open from ...&quot; and &quot;Open a file on this Mac&quot; use the file where it is
+     and save changes to it. &quot;Copy a file into the app&quot; (or &quot;Replace it with
+     another file&quot;) makes a separate copy inside the app.
 
 iPhone and iPad simulators on a Mac
   In the iOS project folder:
@@ -65,7 +66,8 @@ Original version (Python, server.py)
   1. Stop the app and make a copy of its data/health.json.
   2. Replace data/health.json with this one, then start the app again.
 
-The file must be called health.json for the web and original versions.
+The file must be called health.json for the web and original versions. The
+iPhone, iPad and Mac apps also open a .json file with another name.
 
 
 2. RULES FOR THE WHOLE FILE
