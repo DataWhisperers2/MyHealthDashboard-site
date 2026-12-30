@@ -27,8 +27,9 @@
 
 This folder is a full export of your dashboard:
 
-  health.json        all of your data
-  health-guide.txt   this guide
+  health.json          all of your data
+  health-guide.txt     this guide
+  health.schema.json   the format of health.json, for programs (JSON Schema)
 
 health.json is an exact copy of the data file at the moment you exported it.
 It is a separate copy: later changes in an app do not reach it, and changes
@@ -86,6 +87,8 @@ iPhone, iPad and Mac apps also open a .json file with another name.
 - Numbers are written without quotes: 120, not &quot;120&quot;.
 - Leave a field out when you have no value for it. Do not write 0.
 - Fields the apps do not know are kept when an app saves.
+- health.schema.json has the same rules in the JSON Schema standard. Many
+  code editors and other programs can check a health.json with it.
 - Before editing by hand, make a copy. A missing comma or bracket stops the
   file from opening. Reload the app afterwards.
 

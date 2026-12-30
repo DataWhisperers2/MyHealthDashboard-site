@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:my-health-dashboard:health.schema.json",
+  "title": "My Health Dashboard data file",
+  "description": "The health.json that the web, iPhone, iPad and Mac versions of My Health Dashboard read and write. Fields that are not listed here are allowed, and the apps keep them.",
+  "type": "object",
+  "required": ["schemaVersion", "log", "medications", "careTeam", "labs", "watch", "bodyComposition"],
+  "properties": {
+    "schemaVersion": { "description": "Version of this format.", "const": 1 },
+    "exportedAt": { "description": "Date from an earlier export. The apps ignore it.", "type": "string" },
+    "log": {
+      "description": "Readings by day, oldest first. The only part that can be edited inside the apps.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/reading" }
+    },
+    "medications": {
+      "description": "Medicines, vitamins and supplements.",
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "asOf": { "description": "Date the list was last checked.", "$ref": "#/$defs/dateOrBlank" },
+        "source": { "description": "Where the list came from.", "type": "string" },
+        "footnote": { "description": "Remark shown with the list.", "type": "string" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/medicine" } }
+      }
+    },
+    "careTeam": {
+      "description": "Doctors, clinics and other care providers.",
+      "type": "object",
+      "required": ["groups", "people"],
+      "properties": {
+        "asOf": { "description": "Date the list was last checked.", "$ref": "#/$defs/dateOrBlank" },
+        "source": { "description": "Where the list came from.", "type": "string" },
+        "groups": {
+          "description": "Group names, in the order they are shown.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" },
+          "uniqueItems": true
+        },
+        "people": { "type": "array", "items": { "$ref": "#/$defs/provider" } }
+      }
+    },
+    "labs": {
+      "description": "Lab results.",
+      "type": "object",
+      "required": ["rows", "keyTests"],
+      "properties": {
+        "title": { "type": "string" },
+        "source": { "description": "Where the results came from.", "type": "string" },
+        "sourceUrl": { "description": "Web address of the source.", "type": "string", "pattern": "^(https?://\\S+)?$" },
+        "through": { "description": "Date of the newest results included.", "$ref": "#/$defs/dateOrBlank" },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/labResult" } },
+        "keyTests": {
+          "description": "Tests shown first, under Labs to watch.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/keyTest" }
+        }
+      }
+    },
+    "watch": {
+      "description": "Figures from an Apple Watch.",
+      "type": "object",
+      "required": ["daily", "monthly", "hypertensionNotifications"],
+      "properties": {
+        "asOf": { "description": "Date of the newest figures. While it is blank the apps say there is no watch data.", "$ref": "#/$defs/dateOrBlank" },
+        "daily": { "type": "array", "items": { "$ref": "#/$defs/watchDay" } },
+        "monthly": { "type": "array", "items": { "$ref": "#/$defs/watchMonth" } },
+        "hypertensionNotifications": {
+          "description": "Possible high blood pressure notifications.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "start": { "description": "First date the notification covers.", "$ref": "#/$defs/date" },
+              "end": { "description": "Last date the notification covers.", "$ref": "#/$defs/date" }
+            }
+          }
+        }
+      }
+    },
+    "bodyComposition": {
+      "description": "Body composition scans.",
+      "type": "object",
+      "required": ["scans"],
+      "properties": {
+        "note": { "description": "Remark shown with the scans.", "type": "string" },
+        "scans": { "type": "array", "items": { "$ref": "#/$defs/scan" } }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "description": "A day, written YYYY-MM-DD.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "examples": ["2026-01-31"]
+    },
+    "dateOrBlank": { "anyOf": [{ "$ref": "#/$defs/date" }, { "const": "" }] },
+    "name": { "type": "string", "pattern": "\\S" },
+    "amount": { "type": ["number", "null"], "minimum": 0 },
+    "positive": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "hours": { "type": ["number", "null"], "minimum": 0, "maximum": 24 },
+    "visit": {
+      "description": "A date, a year and month, a date with a time, or words.",
+      "type": "string",
+      "examples": ["2026-05-19", "2026-05", "2026-05-19T14:30", "call to book"]
+    },
+    "reading": {
+      "type": "object",
+      "required": ["date"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "weightKg": { "description": "Weight in kilograms, also when the app shows pounds.", "$ref": "#/$defs/positive" },
+        "sys": { "description": "Systolic (upper) blood pressure, mmHg.", "$ref": "#/$defs/positive" },
+        "dia": { "description": "Diastolic (lower) blood pressure, mmHg.", "$ref": "#/$defs/positive" },
+        "hr": { "description": "Resting heart rate, beats per minute.", "$ref": "#/$defs/positive" },
+        "steps": { "description": "Steps that day.", "$ref": "#/$defs/amount" },
+        "sleep": { "description": "Hours slept, as a decimal: 7.5 is 7 h 30 min.", "$ref": "#/$defs/hours" },
+        "note": {
+          "description": "Where the reading came from, or any remark. A note that starts with \"Apple Health monthly\" marks averages for a whole month. The hr of a row with any other note does not count as a daily resting heart rate, unless entered lists it.",
+          "type": "string"
+        },
+        "entered": {
+          "description": "On a day that has a note: the values that were typed in by hand, so that they count as daily values.",
+          "type": "array",
+          "items": { "enum": ["hr", "steps", "sleep"] },
+          "uniqueItems": true
+        },
+        "updatedAt": { "description": "When an app last changed the row.", "type": "string", "format": "date-time" }
+      }
+    },
+    "medicine": {
+      "type": "object",
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "status": { "description": "daily: taken every day. prn: taken only when needed. not: on the list but not being taken.", "enum": ["daily", "prn", "not"] },
+        "brand": { "type": "string" },
+        "dose": { "description": "Dose and how often.", "type": "string" },
+        "for": { "description": "What it is for.", "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "required": ["name", "group"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "group": { "description": "One of the names in groups. JSON Schema can't check that they match.", "$ref": "#/$defs/name" },
+        "role": { "type": "string", "examples": ["Family doctor"] },
+        "where": { "description": "Name of the clinic or place.", "type": "string" },
+        "address": {
+          "description": "Postal address, from any country, as parts or as a single text.",
+          "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/address" }]
+        },
+        "phone": { "description": "Start with + and the country code, so it also works from abroad.", "type": "string", "examples": ["+44 20 7946 0958"] },
+        "handles": { "description": "What this person looks after.", "type": "string" },
+        "next": { "description": "Next visit.", "$ref": "#/$defs/visit" },
+        "last": { "description": "Last visit.", "$ref": "#/$defs/visit" }
+      }
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "lines": { "description": "The address as on an envelope, one text per line, without the country.", "type": "array", "items": { "type": "string" } },
+        "country": { "description": "Two-letter ISO 3166 country code.", "type": "string", "pattern": "^[A-Z]{2}$", "examples": ["US", "GB", "JP"] },
+        "lat": { "description": "Latitude in degrees. South is negative.", "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "description": "Longitude in degrees. West is negative.", "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "dependentRequired": { "lat": ["lon"], "lon": ["lat"] }
+    },
+    "labResult": {
+      "type": "object",
+      "required": ["date", "test", "result"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "panel": { "description": "Group of tests it belongs to. The same test name in two panels counts as two tests.", "type": "string" },
+        "test": { "description": "Name of the test, spelled the same every time.", "$ref": "#/$defs/name" },
+        "result": { "description": "The result as printed.", "type": "string", "pattern": "\\S", "examples": ["5.4", "<0.2", "Negative"] },
+        "value": { "description": "The result as a number, for graphs.", "type": ["number", "null"] },
+        "lt": { "description": "True when the result was printed as less than (<).", "type": ["boolean", "null"] },
+        "unit": { "type": "string", "examples": ["mg/dL"] },
+        "lo": { "description": "Lower end of the lab's normal range.", "type": ["number", "null"] },
+        "hi": { "description": "Upper end of the lab's normal range.", "type": ["number", "null"] },
+        "normal": { "description": "The normal range as printed.", "type": "string" },
+        "flag": { "description": "Blank when in range.", "enum": ["", "High", "Low", "Abnormal"] },
+        "note": { "type": "string" }
+      }
+    },
+    "keyTest": {
+      "type": "object",
+      "required": ["test", "name"],
+      "properties": {
+        "test": { "description": "The same as test in rows.", "$ref": "#/$defs/name" },
+        "name": { "description": "The name to show.", "$ref": "#/$defs/name" },
+        "panel": { "description": "Needed only when several panels have a test with this name.", "type": "string" },
+        "goal": { "description": "The latest value is marked when it is at or above this number.", "type": ["number", "null"] },
+        "refs": {
+          "description": "Extra lines in the graph.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["v", "label"],
+            "properties": { "v": { "type": "number" }, "label": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "watchDay": {
+      "type": "object",
+      "required": ["date"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "steps": { "$ref": "#/$defs/amount" },
+        "sleep": { "description": "Hours slept.", "$ref": "#/$defs/hours" },
+        "hr": { "description": "Resting heart rate, beats per minute.", "$ref": "#/$defs/positive" }
+      }
+    },
+    "watchMonth": {
+      "description": "Averages for one month.",
+      "type": "object",
+      "required": ["date"],
+      "properties": {
+        "date": { "description": "A day in that month.", "$ref": "#/$defs/date" },
+        "vo2": { "description": "Cardio fitness (VO2 max), mL/kg/min.", "$ref": "#/$defs/positive" },
+        "hrv": { "description": "Heart rate variability, milliseconds.", "$ref": "#/$defs/positive" },
+        "deep": { "description": "Deep sleep, hours per night.", "$ref": "#/$defs/hours" },
+        "awake": { "description": "Time awake during the night, hours.", "$ref": "#/$defs/hours" }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "required": ["date"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "device": { "description": "The machine used.", "type": ["string", "null"] },
+        "weightLb": { "description": "Weight in pounds. The log uses kilograms.", "$ref": "#/$defs/positive" },
+        "bodyFatPct": { "description": "Body fat, percent.", "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "bodyFatMassLb": { "description": "Body fat, pounds.", "$ref": "#/$defs/amount" },
+        "skeletalMuscleLb": { "description": "Skeletal muscle, pounds.", "$ref": "#/$defs/amount" },
+        "bmi": { "description": "Body mass index.", "$ref": "#/$defs/positive" },
+        "visceralFatLevel": { "$ref": "#/$defs/amount" },
+        "ecwTbw": { "description": "Extracellular water divided by total body water, such as 0.38.", "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "bmrKcal": { "description": "Basal metabolic rate, kcal per day.", "$ref": "#/$defs/positive" }
+      }
+    }
+  }
+}
