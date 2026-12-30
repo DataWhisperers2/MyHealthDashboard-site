@@ -5,45 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Health Dashboard</title>
 <meta name="description" content="A personal health dashboard for the web, iPhone, iPad and Mac that keeps your data in one file you control.">
+<meta property="og:title" content="My Health Dashboard">
+<meta property="og:description" content="A personal health dashboard for the web, iPhone, iPad and Mac that keeps your data in one file you control.">
+<meta property="og:image" content="https://datawhisperers2.github.io/MyHealthDashboard-site/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c3a32">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><img src="img/icon.png" alt=""><strong>My Health Dashboard</strong><a href="index.html">Overview</a><a href="guide.html">File guide</a></header>
+<header class="top">
+<nav><a class="home" href="index.html"><img src="img/icon.png" alt="My Health Dashboard" width="36" height="36"><span>My Health Dashboard</span></a><a href="index.html#inside">Inside the file</a><a href="guide.html">File guide</a></nav>
+<div class="hero"><h1>Your health records, in one file you keep.</h1>
+<div><p>Readings, trends, lab results, medications and your care team, on your Mac, iPhone, iPad and in your browser. No account, and no cloud service of its own.</p>
+<div class="go"><a class="btn" href="#inside">Look inside the file</a><a href="guide.html">Read the file guide</a></div></div></div>
+<div class="devices"><div class="mac"><picture><source media="(prefers-color-scheme:dark)" srcset="img/mac-trends-dark.webp"><img src="img/mac-trends-light.webp" width="1680" height="1200" alt="The Trends tab in the Mac app, with graphs of weight, blood pressure, heart rate and steps"></picture></div><div class="phone"><picture><source media="(prefers-color-scheme:dark)" srcset="img/phone-today-dark.webp"><img src="img/phone-today-light.webp" width="720" height="1565" alt="The Today tab on an iPhone, with tiles for the latest readings"></picture></div></div>
+</header>
 <main>
-<h1>Your health records in one file you keep</h1>
-<p class="lead">My Health Dashboard shows readings, trends, lab results, medications and your care team. It runs in your browser or as an app for iPhone, iPad and Mac, and has no account and no cloud service of its own.</p>
-<div class="hero"><figure><img class="shot" src="img/web-today.png" alt="The web app on the Today tab, with tiles for weight, blood pressure, heart rate, steps and sleep"><figcaption>The web app</figcaption></figure><figure><img class="shot" src="img/phone-today.png" alt="The same Today tab on an iPhone"><figcaption>The iPhone app</figcaption></figure></div>
+<section class="after-hero" id="inside">
+<h2>Pick a part of the file. See the screen.</h2>
+<p class="lead">Everything lives in <code>health.json</code>, a text file you can read. Every version of the app opens the same one.</p>
+<div class="inside">
+<div class="file"><div class="name"><span>health.json</span></div><div class="brace">{</div>
+<button type="button" data-screen="today" aria-pressed="true">"log"<span>: [ … ]</span></button><pre>{ <b>"date"</b>: "2026-12-30",
+  <b>"weightKg"</b>: 74.0,
+  <b>"sys"</b>: 118, <b>"dia"</b>: 76 }</pre>
+<button type="button" data-screen="trends" aria-pressed="false">"watch"<span>: { … }</span></button><pre><b>"daily"</b>: [ { <b>"steps"</b>: 5903,
+  <b>"sleep"</b>: 7.7, <b>"hr"</b>: 59 } ],
+<b>"monthly"</b>: [ … ]</pre>
+<button type="button" data-screen="meds" aria-pressed="false">"medications"<span>: { … }</span></button><pre>{ <b>"name"</b>: "Demovastin",
+  <b>"dose"</b>: "20 mg, every evening",
+  <b>"for"</b>: "Cholesterol" }</pre>
+<button type="button" data-screen="labs" aria-pressed="false">"labs"<span>: { … }</span></button><pre>{ <b>"test"</b>: "LDL cholesterol",
+  <b>"value"</b>: 109, <b>"hi"</b>: 130,
+  <b>"unit"</b>: "mg/dL" }</pre>
+<button type="button" data-screen="care" aria-pressed="false">"careTeam"<span>: { … }</span></button><pre>{ <b>"name"</b>: "Dr. Max Muster",
+  <b>"address"</b>: { <b>"lines"</b>:
+    ["Musterstraße 5",
+     "10115 Berlin"] } }</pre>
+<div class="brace">}</div></div>
+<div class="view"><div class="seg" role="group" aria-label="Device"><button type="button" data-device="mac" aria-pressed="true">Mac</button><button type="button" data-device="phone" aria-pressed="false">iPhone</button><button type="button" data-device="pad" aria-pressed="false">iPad</button><button type="button" data-device="web" aria-pressed="false">Web</button></div>
+<div class="stage"><div class="frame mac"><picture><source media="(prefers-color-scheme:dark)" srcset="img/mac-today-dark.webp"><img src="img/mac-today-light.webp" width="1680" height="1200" alt="The Today tab in the Mac app"></picture></div></div>
+<p class="cap" aria-live="polite"><b>Today</b> on the Mac app.</p></div>
+</div>
+</section>
 
-<h2>Five tabs, the same everywhere</h2>
-<div class="phones"><figure><img class="shot" src="img/phone-trends.png" alt="Weight and blood pressure graphs on an iPhone" loading=lazy><figcaption><b>Trends.</b> Open a graph full size and view a week, a year or everything.</figcaption></figure><figure><img class="shot" src="img/phone-labs.png" alt="Lab results with graphs and normal ranges" loading=lazy><figcaption><b>Labs.</b> Each test over time, against the normal range.</figcaption></figure><figure><img class="shot" src="img/phone-meds.png" alt="Medications grouped by how they are taken" loading=lazy><figcaption><b>Meds.</b> What you take daily, what you take when needed, and why.</figcaption></figure><figure><img class="shot" src="img/phone-care.png" alt="Care team cards with addresses and phone numbers" loading=lazy><figcaption><b>Care team.</b> Visits, phone numbers and addresses from any country.</figcaption></figure></div>
+<section class="graph">
+<h2>From last week to every year.</h2>
+<p class="lead">In the app, any graph on Trends opens large, with the same choice of time spans. Try this one: change the span, then point at the line or slide along it.</p>
+<div class="card"><div class="head"><div><h3>Resting heart rate</h3><div class="read" aria-live="polite">Beats per minute</div></div>
+<div class="seg" role="group" aria-label="Time span"><button type="button" aria-pressed="false">1W</button><button type="button" aria-pressed="false">1M</button><button type="button" aria-pressed="false">3M</button><button type="button" aria-pressed="false">6M</button><button type="button" aria-pressed="true">1Y</button><button type="button" aria-pressed="false">3Y</button><button type="button" aria-pressed="false">All</button></div></div>
+<div id="plot" tabindex="0" role="img" aria-label="Line graph of made-up resting heart rates, falling from about 69 to 60 beats per minute over four years. Use the left and right arrow keys to read values."></div></div>
+</section>
 
-<h2>On an iPad</h2>
-<div class="two"><figure><img class="shot" src="img/pad-today.png" alt="The Today tab on an iPad" loading=lazy><figcaption><b>Today.</b> The latest readings, labs to watch and body composition.</figcaption></figure><figure><img class="shot" src="img/pad-trends.png" alt="Trends on an iPad, two graphs to a row" loading=lazy><figcaption><b>Trends.</b> Two graphs to a row.</figcaption></figure></div>
-<div class="three"><figure><img class="shot" src="img/pad-labs.png" alt="Labs on an iPad" loading=lazy><figcaption><b>Labs.</b></figcaption></figure><figure><img class="shot" src="img/pad-meds.png" alt="Medications on an iPad" loading=lazy><figcaption><b>Meds.</b></figcaption></figure><figure><img class="shot" src="img/pad-care.png" alt="Care team on an iPad" loading=lazy><figcaption><b>Care team.</b></figcaption></figure></div>
-
-<h2>On a Mac</h2>
-<div class="one"><figure><img class="shot" src="img/mac-trends.png" alt="Trends in the Mac app" loading=lazy><figcaption><b>Trends.</b> Click a graph to enlarge it.</figcaption></figure></div>
-<div class="two"><figure><img class="shot" src="img/mac-today.png" alt="The Today tab in the Mac app, with the tabs in a sidebar" loading=lazy><figcaption><b>Today.</b> The tabs are in the sidebar.</figcaption></figure><figure><img class="shot" src="img/mac-labs.png" alt="Labs in the Mac app" loading=lazy><figcaption><b>Labs.</b> Key tests first, then every test.</figcaption></figure><figure><img class="shot" src="img/mac-meds.png" alt="Medications in the Mac app" loading=lazy><figcaption><b>Meds.</b> Grouped by how you take them.</figcaption></figure><figure><img class="shot" src="img/mac-care.png" alt="Care team in the Mac app" loading=lazy><figcaption><b>Care team.</b> Click an address to open it in a map.</figcaption></figure></div>
-
-<h2>In your browser</h2>
-<div class="one"><figure><img class="shot" src="img/web-trends.png" alt="Trends in the web app, three graphs to a row" loading=lazy><figcaption><b>Trends.</b> Graphs resize to fill the window.</figcaption></figure></div>
-
-<h2>Where your data lives</h2>
-<p>Everything is in a single file called <code>health.json</code>. You choose where it is, and every version of the app can open it.</p>
-<table>
-<tr><th>Web app</th><td>A folder on your computer, outside the app. The app answers only that computer.</td></tr>
-<tr><th>iPhone and iPad</th><td>On the device, or through the Files app from iCloud Drive, Dropbox, Google Drive or Box.</td></tr>
-<tr><th>Mac</th><td>Any file on your Mac or in iCloud Drive, Dropbox, Google Drive or Box, or a copy kept in the app.</td></tr>
-<tr><th>Lock</th><td>The iPhone and iPad app asks for Face ID, Touch ID or your passcode, and the Mac app for Touch ID or your password. The file itself is not encrypted.</td></tr>
-<tr><th>Export</th><td>An exact copy of the file, with a plain-text guide to every field.</td></tr>
-<tr><th>Maps</th><td>Tapping an address sends it to the map service you pick: Apple Maps, Google Maps or MapQuest.</td></tr>
-</table>
-<p style="margin-top:18px"><a href="guide.html">Read the guide to the file format</a>, which includes a small complete example.</p>
-
-<h2>Can I get it?</h2>
-<p>Not at the moment. This is a personal project, its code is private, and there is no download. This site only shows what it does.</p>
+<section>
+<h2>You decide where it lives.</h2>
+<dl class="facts">
+<div class="wide"><dt>iPhone, iPad and Mac</dt><dd>Open the file from iCloud Drive, Dropbox, Google Drive or Box, or keep a copy on the device. Changes are saved back to the file you opened.</dd></div>
+<div class="wide"><dt>Web app</dt><dd>Choose any folder on your computer. The app runs there too, and answers only that computer.</dd></div>
+<div><dt>Locked when you leave</dt><dd>Face ID, Touch ID or your passcode on iPhone and iPad; Touch ID or your password on a Mac. The file itself isn’t encrypted.</dd></div>
+<div><dt>Easy to take with you</dt><dd>Export gives you an exact copy of the file, with a plain-text guide to every field.</dd></div>
+<div><dt>Addresses anywhere</dt><dd>Tap a provider’s address to open it in Apple Maps, Google Maps or MapQuest, in any country.</dd></div>
+</dl>
+</section>
 </main>
-<footer>All names, readings and results shown here are made up. My Health Dashboard is for keeping track and asking questions; it does not give medical advice.</footer>
+<section class="end">
+<h2>Can I get it?</h2>
+<p>Not at the moment. This is a personal project: its code is private and there is no download. The file format is open to read, with a small complete example.</p>
+<div class="go"><a class="btn" href="guide.html">Read the file guide</a></div>
+<small>All names, readings and results shown here are made up. My Health Dashboard is for keeping track and asking questions; it does not give medical advice.</small>
+</section>
+<script src="site.js"></script>
 </body>
 </html>

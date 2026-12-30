@@ -5,15 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>File guide · My Health Dashboard</title>
 <meta name="description" content="Every field of the health.json file used by My Health Dashboard, with a complete example.">
+<meta property="og:title" content="File guide · My Health Dashboard">
+<meta property="og:description" content="Every field of the health.json file used by My Health Dashboard, with a complete example.">
+<meta property="og:image" content="https://datawhisperers2.github.io/MyHealthDashboard-site/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c3a32">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><img src="img/icon.png" alt=""><strong>My Health Dashboard</strong><a href="index.html">Overview</a><a href="guide.html">File guide</a></header>
+<header class="top guide-top">
+<nav><a class="home" href="index.html"><img src="img/icon.png" alt="My Health Dashboard" width="36" height="36"><span>My Health Dashboard</span></a><a href="index.html#inside">Inside the file</a><a href="guide.html">File guide</a></nav>
+<div class="hero"><h1>Guide to health.json</h1>
+<div><p>The text that comes with every export. It explains each field and ends with a small, made-up example.</p><div class="go"><a class="btn" href="health-guide.txt" download>Download as text</a></div></div></div>
+</header>
 <main>
-<h1>Guide to health.json</h1>
-<p class="lead">This is the text that comes with every export. It explains each field and ends with a small, made-up example. <a href="health-guide.txt" download>Download it as a text file</a>.</p>
-<pre tabindex="0">MY HEALTH DASHBOARD - GUIDE TO THE EXPORT
+<section class="guide"><div class="toc" role="navigation" aria-label="Contents"></div>
+<div class="text"><pre tabindex="0">MY HEALTH DASHBOARD - GUIDE TO THE EXPORT
 =========================================
 
 This folder is a full export of your dashboard:
@@ -266,8 +275,9 @@ Everything between the two lines is a valid health.json.
   }
 }
 ----- END EXAMPLE -----
-</pre>
+</pre></div></section>
 </main>
-<footer>All names, readings and results shown here are made up. My Health Dashboard is for keeping track and asking questions; it does not give medical advice.</footer>
+<section class="end"><small style="margin-top:0;border:0">All names, readings and results shown here are made up. My Health Dashboard does not give medical advice.</small></section>
+<script src="guide.js"></script>
 </body>
 </html>
