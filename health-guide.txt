@@ -166,7 +166,8 @@ Google Maps or MapQuest.
     unit      such as "mg/dL"
     lo, hi    lower and upper end of the lab's normal range, or null
     normal    the normal range as printed
-    flag      "High", "Low" or "Abnormal"; "" when in range
+    flag      "High", "Low" or "Abnormal"; "" when in range;
+              leave it out when that is not known
     note      remark
   keyTests    tests shown first, under "Labs to watch":
     test      required; the same as test in rows

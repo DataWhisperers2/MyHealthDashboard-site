@@ -185,7 +185,7 @@
         "lo": { "description": "Lower end of the lab's normal range.", "type": ["number", "null"] },
         "hi": { "description": "Upper end of the lab's normal range.", "type": ["number", "null"] },
         "normal": { "description": "The normal range as printed.", "type": "string" },
-        "flag": { "description": "Blank when in range.", "enum": ["", "High", "Low", "Abnormal"] },
+        "flag": { "description": "Blank when in range. Left out when that is not known.", "enum": ["", "High", "Low", "Abnormal"] },
         "note": { "type": "string" }
       }
     },

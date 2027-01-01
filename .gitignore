@@ -1,3 +1,4 @@
 .DS_Store
 health.json*
 My Health Export*
+node_modules/

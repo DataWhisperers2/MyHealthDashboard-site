@@ -8,7 +8,7 @@ function layOut(lines, to) {
   const start = (k, e) => { kind = k; last = e; return e; };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i], indent = line.search(/\S/), s = line.trim(); let m;
-    if (kind === 'code' && !(indent < 0 && /^\S/.test(lines[i + 1] ?? 'x'))) { last.textContent += '\n' + line; if (/^[}\]]/.test(line)) kind = ''; continue; }
+    if (kind === 'code' && !(indent < 0 && /^\S/.test(lines[i + 1]))) { last.textContent += '\n' + line; if (/^[}\]]/.test(line)) kind = ''; continue; }
     if (indent < 0) { if (kind !== 'steps') kind = ''; else col = -1; continue; }
     if (/^[{[]/.test(line)) { start('code', el('pre', line, to)).tabIndex = 0; continue; }
     if (indent === 0 && (m = s.match(/^- (.*)/))) { const list = kind === 'item' ? last.parentNode : el('ul', null, to); start('item', el('li', m[1], list)); continue; }
