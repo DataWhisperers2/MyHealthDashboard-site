@@ -62,7 +62,7 @@
       "type": "object",
       "required": ["daily", "monthly", "hypertensionNotifications"],
       "properties": {
-        "asOf": { "description": "Date of the newest figures. While it is blank the apps say there is no watch data.", "$ref": "#/$defs/dateOrBlank" },
+        "asOf": { "description": "Date of the newest figures. May be blank.", "$ref": "#/$defs/dateOrBlank" },
         "daily": { "type": "array", "items": { "$ref": "#/$defs/watchDay" } },
         "monthly": { "type": "array", "items": { "$ref": "#/$defs/watchMonth" } },
         "hypertensionNotifications": {

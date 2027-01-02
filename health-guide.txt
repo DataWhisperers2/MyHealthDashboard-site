@@ -59,8 +59,10 @@ iPhone, iPad and Mac apps also open a .json file with another name.
 2. RULES FOR THE WHOLE FILE
 ---------------------------
 - It is plain text in JSON format (UTF-8). Any text editor can open it.
-- Dates are text in the form "YYYY-MM-DD", such as "2026-01-31".
-- Numbers are written without quotes: 120, not "120".
+- Dates are text in the form "YYYY-MM-DD", such as "2026-01-31". The apps
+  leave out a row whose date does not exist or is still to come, and say so.
+- Numbers are written without quotes: 120, not "120". The apps leave out
+  numbers above 1,000,000,000,000.
 - Leave a field out when you have no value for it. Do not write 0.
 - Fields the apps do not know are kept when an app saves.
 - health.schema.json has the same rules in the JSON Schema standard. Many
@@ -117,7 +119,8 @@ a daily resting heart rate either, unless "hr" is in entered.
   footnote    remark shown with the list
   items       the medicines, each with:
     name      required
-    status    required: "daily" = taken every day
+    status    required; the apps count "daily" and "prn" as current:
+                        "daily" = taken every day
                         "prn"   = taken only when needed
                         "not"   = on the list but not being taken
     brand     brand name
@@ -169,7 +172,8 @@ Google Maps or MapQuest.
     value     the result as a number, for graphs. Leave out, or use null,
               when it is not a number
     lt        true when the result was printed as "less than" (<)
-    unit      such as "mg/dL"
+    unit      such as "mg/dL". A graph shows only the results in the unit of
+              the latest one
     lo, hi    lower and upper end of the lab's normal range, or null
     normal    the normal range as printed
     flag      "High", "Low" or "Abnormal"; "" when in range;
@@ -186,7 +190,7 @@ Google Maps or MapQuest.
 
 7. watch - APPLE WATCH
 ----------------------
-  asOf        date of the newest figures
+  asOf        date of the newest figures; may be left blank
   daily       one row per day: date, steps, sleep (hours), hr (resting
               heart rate). A value in log for the same day is used instead
   monthly     one row per month, monthly averages:
@@ -205,7 +209,8 @@ Google Maps or MapQuest.
   note        remark shown with the scans
   scans       one row per scan. A value can be null when it was not measured:
     date                required
-    device              the machine used
+    device              the machine used. The apps warn when the two scans
+                        they compare are from different ones
     weightLb            weight in POUNDS (log uses kilograms; the apps
                         show the unit you chose)
     bodyFatPct          body fat, percent
