@@ -82,10 +82,14 @@ The file has these parts. All must be there, even when empty (see section 9):
 
 3. log - READINGS BY DAY
 ------------------------
-A list with one row per day, oldest first. This is the only part that can be
-edited inside the apps; edit the others in the file.
+A list of readings, oldest first. This is the only part that can be edited
+inside the apps; edit the others in the file.
 
-  date        required
+A day has at most one row without a note: what you logged yourself. Rows with
+a note, such as a clinic visit or a monthly average, stand beside it, and the
+apps never put a new reading into them.
+
+  date        required; not in the future
   weightKg    weight in KILOGRAMS, also when the app shows pounds
               (pounds x 0.45359237 = kilograms)
   sys, dia    blood pressure in mmHg: systolic (upper), diastolic (lower)
@@ -99,7 +103,9 @@ edited inside the apps; edit the others in the file.
 
 Special rows: when note starts with "Apple Health monthly", the row holds
 averages for a whole month. It appears in the longer Trends graphs, but does
-not count as a daily value, except for fields listed in entered.
+not count as a daily value, except for fields listed in entered. A month with
+daily figures from the watch but no such row is one point there, their
+average.
 The hr of another row with a note, such as a clinic visit, does not count as
 a daily resting heart rate either, unless "hr" is in entered.
 
@@ -173,7 +179,8 @@ Google Maps or MapQuest.
     test      required; the same as test in rows
     name      required; the name to show
     panel     needed only when several panels have a test with this name
-    goal      marked when the latest value is AT OR ABOVE this number
+    goal      marked when the latest value is AT OR ABOVE this number. A
+              result such as "<1.0" is not above a goal of 1
     refs      extra lines in the graph, such as {"v": 100, "label": "100"}
 
 
